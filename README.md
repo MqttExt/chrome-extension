@@ -34,7 +34,8 @@ After installing the extension, click the **MqttExt** icon from your browser too
 
 If you find MqttExt useful, consider starring the repository and contributing to its development.
 
-[Get Extenstion](https://chromewebstore.google.com/detail/pbnecbbbbffggkjnnchgdnfljodbdakc)
+[<img src="https://developer.chrome.com/static/docs/webstore/branding/image/YT2Grfi9vEBa2wAPzhWa.png" style="width: 200px" alt="chrome-extension"  />](https://chromewebstore.google.com/detail/pbnecbbbbffggkjnnchgdnfljodbdakc)
+
 
 ### Version & Active User Count
 ![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/pbnecbbbbffggkjnnchgdnfljodbdakc?logo=google-chrome&logoColor=white&label=%20&color=47A4F4)
