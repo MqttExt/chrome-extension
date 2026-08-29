@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "MQTT Desk",
+  "version": "1.0.0",
+  "description": "Connect to MQTT brokers over WebSocket, receive messages, and publish payloads.",
+  "action": {
+    "default_title": "Open MQTT Desk in a new tab"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["ws://*/*", "wss://*/*"]
+}
