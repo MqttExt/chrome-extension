@@ -1,6 +1,6 @@
 # MQTT Ext Chrome Extension
 
-<img src="https://images.squarespace-cdn.com/content/v1/5e7135caec915516f2aaf65b/1629989144550-XCZ1KB3SCB7H9QJJQ24N/mqtt-ver.png?format=1000w" style="width: 100px" alt="logo" />
+<img src="https://avatars.githubusercontent.com/u/300101026?s=200&v=4" style="width: 100px" alt="logo" />
 
 MqttExt is a Chrome extension that helps developers connect to MQTT brokers, publish and subscribe to topics, and inspect MQTT messages in real time. It provides a simple and efficient way to debug, test, and monitor MQTT communication directly from your browser.
 
@@ -33,6 +33,8 @@ After installing the extension, click the **MqttExt** icon from your browser too
 ### Contribute
 
 If you find MqttExt useful, consider starring the repository and contributing to its development.
+
+<img src="https://images.squarespace-cdn.com/content/v1/5e7135caec915516f2aaf65b/1629989144550-XCZ1KB3SCB7H9QJJQ24N/mqtt-ver.png?format=1000w" style="width: 100px" alt="logo" />
 
 [<img src="https://developer.chrome.com/static/docs/webstore/branding/image/YT2Grfi9vEBa2wAPzhWa.png" style="width: 200px" alt="chrome-extension"  />](https://chromewebstore.google.com/detail/pbnecbbbbffggkjnnchgdnfljodbdakc)
 
