@@ -1,4 +1,4 @@
-import { MqttDashboard } from "@/components/mqtt/MqttDashboard";
+import { MqttDashboard } from "@/components/MqttDashboard";
 
 export default function Home() {
   return <MqttDashboard />;

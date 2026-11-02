@@ -1,14 +1,27 @@
 {
   "manifest_version": 3,
-  "name": "MQTT Desk",
+  "name": "MQTT Ext",
+  "short_name": "MQTT Ext",
   "version": "1.0.0",
   "description": "Connect to MQTT brokers over WebSocket, receive messages, and publish payloads.",
   "action": {
-    "default_title": "Open MQTT Desk in a new tab"
+    "default_title": "Open MQTT Ext in a new tab",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   },
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "clipboardWrite"],
   "host_permissions": ["ws://*/*", "wss://*/*"]
 }

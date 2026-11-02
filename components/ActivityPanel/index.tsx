@@ -4,8 +4,8 @@ import { Card, Tabs } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faList, faMessage } from "@fortawesome/free-solid-svg-icons";
 import type { MqttLogEntry, ReceivedMessage } from "@/types/mqtt";
-import { LogPanel } from "./LogPanel";
-import { MessagePanel } from "./MessagePanel";
+import { LogPanel } from "../LogPanel";
+import { MessagePanel } from "../MessagePanel";
 
 export function ActivityPanel({
   messages,

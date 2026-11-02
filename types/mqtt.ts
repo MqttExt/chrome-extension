@@ -1,11 +1,13 @@
 export type MqttStatus = "offline" | "connecting" | "online" | "error";
 export type MqttQos = 0 | 1 | 2;
+export type MqttProtocolVersion = 3 | 4 | 5;
 
 export interface ConnectionValues {
   brokerUrl: string;
   clientId: string;
   username?: string;
   password?: string;
+  protocolVersion: MqttProtocolVersion;
 }
 
 export interface Subscription {

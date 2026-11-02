@@ -1,18 +1,23 @@
 "use client";
 
-import { Alert, App, ConfigProvider, Space, Typography } from "antd";
+import { useEffect, useState } from "react";
+import { Alert, App, ConfigProvider, theme as antdTheme } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleNodes, faSliders } from "@fortawesome/free-solid-svg-icons";
+import { faCircleNodes } from "@fortawesome/free-solid-svg-icons";
 import enUS from "antd/locale/en_US";
 import { useMqttClient } from "@/hooks/useMqttClient";
-import { AppHeader } from "./AppHeader";
-import { ActivityPanel } from "./ActivityPanel";
-import { BrokerList } from "./BrokerList";
-import { ConnectionCard } from "./ConnectionCard";
-import { PublishCard } from "./PublishCard";
-import { SubscriptionCard } from "./SubscriptionCard";
+import { AppHeader } from "@/components/AppHeader";
+import { ActivityPanel } from "@/components/ActivityPanel";
+import { BrokerList } from "@/components/BrokerList";
+import { ConnectionCard } from "@/components/ConnectionCard";
+import { PublishCard } from "@/components/PublishCard";
+import { SubscriptionCard } from "@/components/SubscriptionCard";
+import { BrokerWorkspaceHeader } from "@/components/BrokerWorkspaceHeader";
+import { AppLoadingScreen } from "@/components/AppLoadingScreen";
 
-function DashboardContent() {
+type ThemeMode = "light" | "dark";
+
+function DashboardContent({ themeMode, onToggleTheme }: { themeMode: ThemeMode; onToggleTheme: () => void }) {
   const mqttClient = useMqttClient();
   const session = mqttClient.activeSession;
   return (
@@ -21,6 +26,8 @@ function DashboardContent() {
         status={session.status}
         brokerName={session.name}
         brokerUrl={session.config.brokerUrl}
+        darkMode={themeMode === "dark"}
+        onToggleTheme={onToggleTheme}
       />
       <div className="workbench">
         <aside className="broker-sidebar">
@@ -30,7 +37,7 @@ function DashboardContent() {
             onSelect={mqttClient.setActiveSessionId}
             onAdd={mqttClient.addSession}
             onRemove={mqttClient.removeSession}
-            onRename={mqttClient.renameSession}
+            onDuplicate={mqttClient.duplicateSession}
           />
           <div className="sidebar-foot">
             <FontAwesomeIcon icon={faCircleNodes} />
@@ -44,19 +51,12 @@ function DashboardContent() {
           </div>
         </aside>
         <section className="request-pane">
-          <div className="pane-heading">
-            <Space>
-              <span className="pane-icon">
-                <FontAwesomeIcon icon={faSliders} />
-              </span>
-              <div>
-                <Typography.Text type="secondary">
-                  BROKER WORKSPACE
-                </Typography.Text>
-                <Typography.Title level={3}>{session.name}</Typography.Title>
-              </div>
-            </Space>
-          </div>
+          <BrokerWorkspaceHeader
+            key={session.id}
+            brokerId={session.id}
+            brokerName={session.name}
+            onRename={(name) => mqttClient.renameSession(session.id, name)}
+          />
           {session.error && (
             <Alert
               className="error-alert"
@@ -108,14 +108,33 @@ function DashboardContent() {
 }
 
 export function MqttDashboard() {
+  const [themeMode, setThemeMode] = useState<ThemeMode>("light");
+  const [appReady, setAppReady] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("mqtt-desk-theme") as ThemeMode | null;
+    const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : preferredTheme;
+    queueMicrotask(() => setThemeMode(initialTheme));
+    const loadingTimer = window.setTimeout(() => setAppReady(true), 550);
+    return () => window.clearTimeout(loadingTimer);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = themeMode;
+    localStorage.setItem("mqtt-desk-theme", themeMode);
+  }, [themeMode]);
+
+  const toggleTheme = () => setThemeMode((current) => current === "dark" ? "light" : "dark");
+
   return (
     <ConfigProvider
       locale={enUS}
       theme={{
+        algorithm: themeMode === "dark" ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
         token: {
           colorPrimary: "#d74c4c",
           borderRadius: 8,
-          colorText: "#20212b",
           fontFamily:
             "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
           controlHeight: 38,
@@ -133,7 +152,9 @@ export function MqttDashboard() {
       }}
     >
       <App>
-        <DashboardContent />
+        {appReady
+          ? <DashboardContent themeMode={themeMode} onToggleTheme={toggleTheme} />
+          : <AppLoadingScreen />}
       </App>
     </ConfigProvider>
   );

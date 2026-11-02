@@ -6,8 +6,12 @@ import "./globals.css";
 config.autoAddCss = false;
 
 export const metadata: Metadata = {
-  title: "MQTT Desk",
-  description: "WebSocket-based MQTT client for Chrome",
+  title: "MQTT Ext",
+  description: "A modern MQTT client extension for Chrome",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+  },
 };
 
 export default function RootLayout({

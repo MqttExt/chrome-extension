@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import { DEFAULT_PUBLISH_TOPIC, QOS_OPTIONS } from "@/constants/mqtt";
 import type { PublishValues } from "@/types/mqtt";
-import { SectionTitle } from "./SectionTitle";
+import { SectionTitle } from "../SectionTitle";
 
 export function PublishCard({
   connected,
