@@ -30,6 +30,20 @@ MqttExt is a Chrome extension that helps developers connect to MQTT brokers, pub
 
 After installing the extension, click the **MqttExt** icon from your browser toolbar. Configure your MQTT broker, connect, and start publishing or subscribing to topics instantly.
 
+### Desktop app (Windows & macOS)
+
+The same interface also ships as a standalone desktop app built with Electron. It loads the static build from `out/` and keeps brokers, subscriptions, and history between launches.
+
+| Command | What it does |
+| --- | --- |
+| `npm run desktop:start` | Builds the web app and opens it in an Electron window |
+| `npm run desktop:dist:win` | Builds the Windows installer and portable `.exe` into `release/` (run on Windows) |
+| `npm run desktop:dist:mac` | Builds `.dmg` and `.zip` for Intel and Apple Silicon into `release/` (run on macOS) |
+
+macOS packages can only be built on a Mac. The **Desktop apps** GitHub Actions workflow builds both platforms: run it from the Actions tab or push a `desktop-v*` tag, then download the installers from the run's artifacts.
+
+The builds are not signed with a paid certificate yet. On Windows, SmartScreen may warn on first launch (**More info → Run anyway**). On macOS, right-click the app and choose **Open** the first time, or allow it under **System Settings → Privacy & Security**.
+
 ### Contribute
 
 If you find MqttExt useful, consider starring the repository and contributing to its development.

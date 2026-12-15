@@ -1,11 +1,11 @@
 "use client";
 
-import { Button, Card, Checkbox, Form, Input, Select, Space } from "antd";
+import { Button, Checkbox, Form, Input, Select } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
+import { faPaperPlane } from "@fortawesome/free-regular-svg-icons";
 import { DEFAULT_PUBLISH_TOPIC, QOS_OPTIONS } from "@/constants/mqtt";
 import type { PublishValues } from "@/types/mqtt";
-import { SectionTitle } from "../SectionTitle";
+import { CollapsibleCard } from "../CollapsibleCard";
 
 export function PublishCard({
   connected,
@@ -15,12 +15,11 @@ export function PublishCard({
   onPublish: (values: PublishValues) => void;
 }) {
   return (
-    <Card className="control-card" variant="borderless">
-      <SectionTitle
-        icon={<FontAwesomeIcon icon={faPaperPlane} />}
-        title="Publish message"
-        description="Send a new payload to the broker"
-      />
+    <CollapsibleCard
+      icon={<FontAwesomeIcon icon={faPaperPlane} />}
+      title="Publish message"
+      description="Send a payload to the broker"
+    >
       <Form<PublishValues>
         layout="vertical"
         initialValues={{
@@ -40,9 +39,9 @@ export function PublishCard({
           <Input />
         </Form.Item>
         <Form.Item label="Payload" name="payload">
-          <Input.TextArea rows={4} className="payload-input" />
+          <Input.TextArea rows={4} />
         </Form.Item>
-        <Space className="publish-row" align="center">
+        <div className="publish-row">
           <Form.Item name="qos" noStyle>
             <Select options={QOS_OPTIONS} className="qos-select" />
           </Form.Item>
@@ -57,8 +56,8 @@ export function PublishCard({
           >
             Publish
           </Button>
-        </Space>
+        </div>
       </Form>
-    </Card>
+    </CollapsibleCard>
   );
 }

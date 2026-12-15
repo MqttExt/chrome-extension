@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  App,
-  Badge,
-  Button,
-  Card,
-  Dropdown,
-  List,
-  Space,
-  Typography,
-} from "antd";
+import { App, Button, Dropdown, Tooltip } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faClone,
@@ -17,17 +8,9 @@ import {
   faEllipsis,
   faLink,
   faPlus,
-  faServer,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import type { BrokerSession } from "@/types/mqtt";
-
-const badgeStatus = {
-  offline: "default",
-  connecting: "processing",
-  online: "success",
-  error: "error",
-} as const;
 
 export function BrokerList({
   sessions,
@@ -68,32 +51,44 @@ export function BrokerList({
   };
 
   return (
-    <Card
-      className="broker-list-card"
-      variant="borderless"
-      title={
-        <Space>
-          <FontAwesomeIcon icon={faServer} /> Brokers
-        </Space>
-      }
-      extra={
-        <Button
-          type="primary"
-          size="small"
-          icon={<FontAwesomeIcon icon={faPlus} />}
-          onClick={onAdd}
-        />
-      }
-    >
-      <List
-        dataSource={sessions}
-        renderItem={(session) => (
-          <List.Item
-            className={`broker-row ${session.id === activeId ? "active" : ""}`}
-            onClick={() => onSelect(session.id)}
-            actions={[
+    <div className="broker-list">
+      <div className="broker-list-head">
+        <span className="eyebrow">Brokers</span>
+        <Tooltip title="Add broker">
+          <Button
+            type="primary"
+            size="small"
+            className="broker-add"
+            aria-label="Add broker"
+            icon={<FontAwesomeIcon icon={faPlus} />}
+            onClick={onAdd}
+          />
+        </Tooltip>
+      </div>
+      <ul className="broker-rows">
+        {sessions.map((session) => (
+          <li key={session.id}>
+            <div
+              role="button"
+              tabIndex={0}
+              className={`broker-row ${session.id === activeId ? "active" : ""}`}
+              aria-current={session.id === activeId}
+              onClick={() => onSelect(session.id)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelect(session.id);
+                }
+              }}
+            >
+              <span className={`broker-dot status-${session.status}`} aria-label={session.status} />
+              <span className="broker-row-text">
+                <span className="broker-row-name">{session.name}</span>
+                <span className="broker-row-url">
+                  {session.config.brokerUrl || "Broker URL not configured"}
+                </span>
+              </span>
               <Dropdown
-                key="actions"
                 trigger={["click"]}
                 menu={{
                   items: [
@@ -130,25 +125,17 @@ export function BrokerList({
                 <Button
                   type="text"
                   size="small"
+                  className="broker-row-menu"
                   aria-label={`Actions for ${session.name}`}
                   onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => event.stopPropagation()}
                   icon={<FontAwesomeIcon icon={faEllipsis} />}
                 />
-              </Dropdown>,
-            ]}
-          >
-            <List.Item.Meta
-              avatar={<Badge status={badgeStatus[session.status]} />}
-              title={session.name}
-              description={
-                <Typography.Text ellipsis>
-                  {session.config.brokerUrl || "Broker URL not configured"}
-                </Typography.Text>
-              }
-            />
-          </List.Item>
-        )}
-      />
-    </Card>
+              </Dropdown>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

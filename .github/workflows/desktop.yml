@@ -1,0 +1,56 @@
+# Builds the MQTT Ext desktop apps. macOS packages can only be built on a Mac,
+# so this runs on GitHub's macOS and Windows runners and uploads the
+# installers as workflow artifacts. Run it from the Actions tab, or push a
+# tag such as desktop-v1.0.0.
+name: Desktop apps
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-latest
+            target: --mac
+          - name: Windows
+            os: windows-latest
+            target: --win
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Stage desktop app
+        run: npm run desktop:prepare
+
+      - name: Package
+        run: npx electron-builder ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mqtt-ext-${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.exe

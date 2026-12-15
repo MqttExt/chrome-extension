@@ -6,7 +6,12 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack && node scripts/prepare-extension.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "desktop:prepare": "node scripts/prepare-desktop.mjs",
+    "desktop:start": "npm run build && npm run desktop:prepare && electron build/desktop",
+    "desktop:dist": "npm run build && npm run desktop:prepare && electron-builder",
+    "desktop:dist:win": "npm run build && npm run desktop:prepare && electron-builder --win",
+    "desktop:dist:mac": "npm run build && npm run desktop:prepare && electron-builder --mac"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.0",
@@ -27,6 +32,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "tailwindcss": "^4",

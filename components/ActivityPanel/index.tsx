@@ -1,11 +1,13 @@
 "use client";
 
-import { Card, Tabs } from "antd";
+import { useState, type KeyboardEvent } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faList, faMessage } from "@fortawesome/free-solid-svg-icons";
+import { faMessage, faRectangleList } from "@fortawesome/free-regular-svg-icons";
 import type { MqttLogEntry, ReceivedMessage } from "@/types/mqtt";
 import { LogPanel } from "../LogPanel";
 import { MessagePanel } from "../MessagePanel";
+
+type ActivityTab = "messages" | "logs";
 
 export function ActivityPanel({
   messages,
@@ -20,38 +22,60 @@ export function ActivityPanel({
   onClearMessages: () => void;
   onClearLogs: () => void;
 }) {
+  const [activeTab, setActiveTab] = useState<ActivityTab>("messages");
+  const tabs: Array<{ key: ActivityTab; label: string; icon: typeof faMessage; count: number }> = [
+    { key: "messages", label: "Messages", icon: faMessage, count: messages.length },
+    { key: "logs", label: "Logs", icon: faRectangleList, count: logs.length },
+  ];
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const next = activeTab === "messages" ? "logs" : "messages";
+    setActiveTab(next);
+    document.getElementById(`activity-tab-${next}`)?.focus();
+  };
+
   return (
-    <Card className="activity-card" variant="borderless">
-      <Tabs
-        defaultActiveKey="messages"
-        items={[
-          {
-            key: "messages",
-            label: (
-              <span>
-                <FontAwesomeIcon icon={faMessage} /> Messages ({messages.length}
-                )
-              </span>
-            ),
-            children: (
-              <MessagePanel
-                messages={messages}
-                subscriptionCount={subscriptionCount}
-                onClear={onClearMessages}
-              />
-            ),
-          },
-          {
-            key: "logs",
-            label: (
-              <span>
-                <FontAwesomeIcon icon={faList} /> Logs ({logs.length})
-              </span>
-            ),
-            children: <LogPanel logs={logs} onClear={onClearLogs} />,
-          },
-        ]}
-      />
-    </Card>
+    <div className="activity">
+      <div className="activity-tabs" role="tablist" aria-label="Activity">
+        {tabs.map((tab) => (
+          <button
+            key={tab.key}
+            id={`activity-tab-${tab.key}`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.key}
+            aria-controls={`activity-panel-${tab.key}`}
+            tabIndex={activeTab === tab.key ? 0 : -1}
+            className={`activity-tab ${activeTab === tab.key ? "active" : ""}`}
+            onClick={() => setActiveTab(tab.key)}
+            onKeyDown={handleKeyDown}
+          >
+            <FontAwesomeIcon icon={tab.icon} />
+            {tab.label}
+            <span className="activity-tab-count">{tab.count}</span>
+          </button>
+        ))}
+      </div>
+      <div
+        id="activity-panel-messages"
+        role="tabpanel"
+        aria-labelledby="activity-tab-messages"
+        className="activity-panel"
+        hidden={activeTab !== "messages"}
+      >
+        <MessagePanel messages={messages} subscriptionCount={subscriptionCount} onClear={onClearMessages} />
+      </div>
+      <div
+        id="activity-panel-logs"
+        role="tabpanel"
+        aria-labelledby="activity-tab-logs"
+        className="activity-panel"
+        hidden={activeTab !== "logs"}
+      >
+        <LogPanel logs={logs} onClear={onClearLogs} />
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,55 @@
+# Packages the desktop app staged by `npm run desktop:prepare`.
+# Windows installers build on Windows; macOS builds need a Mac (or the
+# "Desktop apps" GitHub Actions workflow).
+appId: io.github.mqttext.desktop
+productName: MQTT Ext
+copyright: Copyright © 2026 MQTT EXT
+
+directories:
+  app: build/desktop
+  output: release
+  buildResources: desktop/resources
+
+icon: desktop/resources/icon.png
+asar: true
+# The staged app is static files plus main.mjs and needs no npm packages.
+# Without this, electron-builder bundles the root project's production
+# dependencies (antd, next, ...) and the installer grows by ~250 MB.
+files:
+  - "**/*"
+  - "!**/node_modules/**"
+npmRebuild: false
+nodeGypRebuild: false
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: MQTT-Ext-Setup-${version}-${arch}.${ext}
+
+portable:
+  artifactName: MQTT-Ext-Portable-${version}.${ext}
+
+mac:
+  category: public.app-category.developer-tools
+  # Ad-hoc signature: required for the app to launch on Apple Silicon at all.
+  # It is not a Developer ID signature, so Gatekeeper still asks the user to
+  # allow the app on first launch. Swap in a real identity + notarization to
+  # distribute without that prompt.
+  identity: "-"
+  hardenedRuntime: false
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  artifactName: MQTT-Ext-${version}-${arch}.${ext}

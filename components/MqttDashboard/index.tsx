@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Alert, App, ConfigProvider, theme as antdTheme } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleNodes } from "@fortawesome/free-solid-svg-icons";
+import { faTowerBroadcast } from "@fortawesome/free-solid-svg-icons";
 import enUS from "antd/locale/en_US";
 import { useMqttClient } from "@/hooks/useMqttClient";
 import { AppHeader } from "@/components/AppHeader";
@@ -17,9 +17,34 @@ import { AppLoadingScreen } from "@/components/AppLoadingScreen";
 
 type ThemeMode = "light" | "dark";
 
+const SANS_FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+const DARK_TOKENS = {
+  colorBgBase: "#0e0f13",
+  colorBgContainer: "#0f1014",
+  colorBgElevated: "#17181d",
+  colorBgLayout: "#0e0f13",
+  colorBorder: "#2a2b33",
+  colorBorderSecondary: "#22232a",
+  colorText: "#ececf0",
+  colorTextSecondary: "#8a8c96",
+  colorTextTertiary: "#6b6d77",
+  colorTextPlaceholder: "#5d5f69",
+};
+
+const LIGHT_TOKENS = {
+  colorBgContainer: "#ffffff",
+  colorBgLayout: "#f5f6f8",
+  colorBorder: "#dcdde3",
+  colorBorderSecondary: "#e8e9ee",
+  colorText: "#17181d",
+  colorTextSecondary: "#6b6d77",
+};
+
 function DashboardContent({ themeMode, onToggleTheme }: { themeMode: ThemeMode; onToggleTheme: () => void }) {
   const mqttClient = useMqttClient();
   const session = mqttClient.activeSession;
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   return (
     <main className="app-shell">
       <AppHeader
@@ -27,10 +52,12 @@ function DashboardContent({ themeMode, onToggleTheme }: { themeMode: ThemeMode; 
         brokerName={session.name}
         brokerUrl={session.config.brokerUrl}
         darkMode={themeMode === "dark"}
+        sidebarOpen={sidebarOpen}
         onToggleTheme={onToggleTheme}
+        onToggleSidebar={() => setSidebarOpen((open) => !open)}
       />
-      <div className="workbench">
-        <aside className="broker-sidebar">
+      <div className={`workbench ${sidebarOpen ? "" : "sidebar-hidden"}`}>
+        <aside className="broker-sidebar" hidden={!sidebarOpen}>
           <BrokerList
             sessions={mqttClient.sessions}
             activeId={session.id}
@@ -40,7 +67,7 @@ function DashboardContent({ themeMode, onToggleTheme }: { themeMode: ThemeMode; 
             onDuplicate={mqttClient.duplicateSession}
           />
           <div className="sidebar-foot">
-            <FontAwesomeIcon icon={faCircleNodes} />
+            <FontAwesomeIcon icon={faTowerBroadcast} />
             <span>
               {
                 mqttClient.sessions.filter((item) => item.status === "online")
@@ -108,13 +135,12 @@ function DashboardContent({ themeMode, onToggleTheme }: { themeMode: ThemeMode; 
 }
 
 export function MqttDashboard() {
-  const [themeMode, setThemeMode] = useState<ThemeMode>("light");
+  const [themeMode, setThemeMode] = useState<ThemeMode>("dark");
   const [appReady, setAppReady] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("mqtt-desk-theme") as ThemeMode | null;
-    const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : preferredTheme;
+    const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "dark";
     queueMicrotask(() => setThemeMode(initialTheme));
     const loadingTimer = window.setTimeout(() => setAppReady(true), 550);
     return () => window.clearTimeout(loadingTimer);
@@ -133,21 +159,17 @@ export function MqttDashboard() {
       theme={{
         algorithm: themeMode === "dark" ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
         token: {
-          colorPrimary: "#d74c4c",
-          borderRadius: 8,
-          fontFamily:
-            "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-          controlHeight: 38,
+          ...(themeMode === "dark" ? DARK_TOKENS : LIGHT_TOKENS),
+          colorPrimary: "#ef4452",
+          colorError: "#ef4452",
+          borderRadius: 6,
+          fontFamily: SANS_FONT,
+          controlHeight: 34,
+          fontSize: 13,
         },
         components: {
-          Card: { headerBg: "transparent" },
-          Button: { fontWeight: 650 },
-          Input: { activeBorderColor: "#d74c4c", hoverBorderColor: "#e27373" },
-          Tabs: {
-            inkBarColor: "#d74c4c",
-            itemSelectedColor: "#d74c4c",
-            itemHoverColor: "#d74c4c",
-          },
+          Button: { fontWeight: 600, primaryShadow: "none", defaultShadow: "none", dangerShadow: "none" },
+          Segmented: { itemSelectedBg: themeMode === "dark" ? "#24252d" : "#ffffff" },
         },
       }}
     >

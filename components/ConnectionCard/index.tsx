@@ -1,10 +1,10 @@
 "use client";
 
-import { Button, Card, Col, Form, Input, Row, Select, Space } from "antd";
+import { Button, Col, Form, Input, Row, Select, Space } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLink, faPlug, faPowerOff } from "@fortawesome/free-solid-svg-icons";
 import type { ConnectionValues, MqttStatus } from "@/types/mqtt";
-import { SectionTitle } from "../SectionTitle";
+import { CollapsibleCard } from "../CollapsibleCard";
 
 type ConnectionFormValues = Omit<ConnectionValues, "brokerUrl"> & {
   protocol: "ws://" | "wss://";
@@ -66,12 +66,11 @@ export function ConnectionCard({
   };
 
   return (
-    <Card className="control-card" variant="borderless">
-      <SectionTitle
-        icon={<FontAwesomeIcon icon={faLink} />}
-        title="Broker connection"
-        description="Configure the WebSocket endpoint"
-      />
+    <CollapsibleCard
+      icon={<FontAwesomeIcon icon={faLink} />}
+      title="Broker connection"
+      description="WebSocket endpoint settings"
+    >
       <Form<ConnectionFormValues>
         layout="vertical"
         onFinish={handleFinish}
@@ -84,7 +83,7 @@ export function ConnectionCard({
               <Space.Compact block>
                 <Form.Item name="protocol" noStyle>
                   <Select
-                    style={{ width: 100 }}
+                    className="protocol-select"
                     options={[
                       { label: "wss://", value: "wss://" },
                       { label: "ws://", value: "ws://" },
@@ -141,7 +140,7 @@ export function ConnectionCard({
             </Form.Item>
           </Col>
           <Col xs={24} sm={8}>
-            <Form.Item label="MQTT version" name="protocolVersion">
+            <Form.Item label="MQTT" name="protocolVersion">
               <Select
                 options={[
                   { label: "3.1", value: 3 },
@@ -190,6 +189,6 @@ export function ConnectionCard({
           </Button>
         )}
       </Form>
-    </Card>
+    </CollapsibleCard>
   );
 }
