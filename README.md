@@ -50,10 +50,10 @@ If you find MqttExt useful, consider starring the repository and contributing to
 
 <img src="https://images.squarespace-cdn.com/content/v1/5e7135caec915516f2aaf65b/1629989144550-XCZ1KB3SCB7H9QJJQ24N/mqtt-ver.png?format=1000w" style="width: 100px" alt="logo" />
 
-[<img src="https://developer.chrome.com/static/docs/webstore/branding/image/YT2Grfi9vEBa2wAPzhWa.png" style="width: 200px" alt="chrome-extension"  />](https://chromewebstore.google.com/detail/pbnecbbbbffggkjnnchgdnfljodbdakc)
+[<img src="https://developer.chrome.com/static/docs/webstore/branding/image/YT2Grfi9vEBa2wAPzhWa.png" style="width: 200px" alt="chrome-extension"  />](https://chromewebstore.google.com/detail/mqtt-ext/pbnecbbbbffggkjnnchgdnfljodbdakc)
 
 
 ### Version & Active User Count
-![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/pbnecbbbbffggkjnnchgdnfljodbdakc?logo=google-chrome&logoColor=white&label=%20&color=47A4F4)
+![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/pbnecbbbbffggkjnnchgdnfljodbdakc?logo=google-chrome&logoColor=white&label=%20&color=e63c3e)
 
-![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/pbnecbbbbffggkjnnchgdnfljodbdakc?label=Chrome%20Users&color=47A4F4)
+![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/pbnecbbbbffggkjnnchgdnfljodbdakc?label=Chrome%20Users&color=e63c3e)
